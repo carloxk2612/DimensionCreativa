@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Código de autorización</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #222; }
+  .codigo { font-family: Consolas, monospace; font-size: 1.2em; background: #f2f2f2; padding: 12px; border-radius: 6px; word-break: break-all; }
+  button { margin-top: 12px; padding: 8px 14px; font-size: 1em; cursor: pointer; }
+  .aviso { color: #666; font-size: 0.9em; margin-top: 24px; }
+</style>
+</head>
+<body>
+<h1>Código de autorización</h1>
+<p>Copia este código y pégalo en la ventana de <code>autorizar.py</code>. Vence pronto y solo sirve una vez.</p>
+<div id="resultado">Cargando…</div>
+<button id="copiar" hidden>Copiar código</button>
+<p class="aviso">Esta página no guarda ni envía datos. Solo lee el parámetro <code>code</code> de la dirección.</p>
+<script>
+  // Lee solo el parámetro "code" de la URL. No hace peticiones de red ni guarda nada.
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var code = params.get("code");
+    var out = document.getElementById("resultado");
+    var btn = document.getElementById("copiar");
+    if (!code) {
+      out.textContent = "No llegó ningún código. Vuelve a aceptar la autorización desde el inicio.";
+      return;
+    }
+    out.innerHTML = "";
+    var div = document.createElement("div");
+    div.className = "codigo";
+    div.textContent = code;
+    out.appendChild(div);
+    btn.hidden = false;
+    btn.addEventListener("click", function () {
+      navigator.clipboard.writeText(code).then(function () {
+        btn.textContent = "Copiado";
+      });
+    });
+  })();
+</script>
+</body>
+</html>
